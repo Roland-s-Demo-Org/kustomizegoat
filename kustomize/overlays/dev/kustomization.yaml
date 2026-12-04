@@ -4,3 +4,18 @@ namespace: kustomizegoat-dev
 
 bases:
   - ../../base
+
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: kustomizegoat
+      spec:
+        template:
+          spec:
+            securityContext:
+              runAsNonRoot: true
+    target:
+      kind: Deployment
+      name: kustomizegoat
